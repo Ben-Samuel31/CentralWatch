@@ -1,0 +1,33 @@
+[
+  {
+    "name": "Get all events - Empty",
+    "method": "GET",
+    "url": "http://localhost:8080/events",
+    "expected_status": 200,
+    "description": "Check if we can fetch events when none exist"
+  },
+  {
+    "name": "Create an event",
+    "method": "POST",
+    "url": "http://localhost:8080/events",
+    "body": {
+      "title": "Automated Test Event",
+      "description": "Created from JSON config",
+      "date": "2026-07-16T20:00:00Z"
+    },
+    "expected_status": 201,
+    "expected_body": {
+      "event": {
+        "title": "Automated Test Event"
+      }
+    },
+    "description": "Create a new event via POST"
+  },
+  {
+    "name": "Get all events - After Create",
+    "method": "GET",
+    "url": "http://localhost:8080/events",
+    "expected_status": 200,
+    "description": "Check if the created event is returned"
+  }
+]

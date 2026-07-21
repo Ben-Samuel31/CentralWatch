@@ -1,0 +1,69 @@
+{
+  "formatVersion": 1,
+  "exportedAt": "2026-07-20T00:00:00Z",
+  "services": [
+    {
+      "id": "jsonplaceholder",
+      "name": "JSONPlaceholder",
+      "description": "Public fake REST API used for safe read-only CentralWatch examples.",
+      "defaultBaseUrl": "https://jsonplaceholder.typicode.com"
+    }
+  ],
+  "environments": [
+    {
+      "id": "jsonplaceholder-public",
+      "serviceId": "jsonplaceholder",
+      "name": "Public API",
+      "baseUrl": "https://jsonplaceholder.typicode.com",
+      "variables": {},
+      "auth": { "type": "none" },
+      "isProduction": false
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "jsonplaceholder-get-post",
+      "serviceId": "jsonplaceholder",
+      "name": "A sample post is available",
+      "description": "Fetch post 1 and verify its stable example fields.",
+      "tags": ["JSONPlaceholder", "REST", "Read-only"],
+      "enabled": true,
+      "steps": [
+        {
+          "id": "get-post-1",
+          "name": "Fetch post 1",
+          "method": "GET",
+          "path": "/posts/1",
+          "assertions": [
+            { "id": "post-status", "kind": "status", "expected": "200", "message": "The post request succeeds" },
+            { "id": "post-id", "kind": "field_equals", "path": "id", "expected": "1", "message": "The response is post 1" },
+            { "id": "post-title", "kind": "field_exists", "path": "title", "message": "The post includes a title" }
+          ],
+          "position": 0
+        }
+      ]
+    },
+    {
+      "id": "jsonplaceholder-get-todo",
+      "serviceId": "jsonplaceholder",
+      "name": "A sample todo has the expected state",
+      "description": "Fetch todo 1 and verify string, number, and boolean response mapping.",
+      "tags": ["JSONPlaceholder", "REST", "Read-only"],
+      "enabled": true,
+      "steps": [
+        {
+          "id": "get-todo-1",
+          "name": "Fetch todo 1",
+          "method": "GET",
+          "path": "/todos/1",
+          "assertions": [
+            { "id": "todo-status", "kind": "status", "expected": "200", "message": "The todo request succeeds" },
+            { "id": "todo-title", "kind": "field_equals", "path": "title", "expected": "delectus aut autem", "message": "The todo title is mapped" },
+            { "id": "todo-complete", "kind": "field_equals", "path": "completed", "expected": "false", "message": "The boolean completion state is mapped" }
+          ],
+          "position": 0
+        }
+      ]
+    }
+  ]
+}

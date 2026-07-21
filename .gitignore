@@ -1,0 +1,17 @@
+# Go and desktop build output
+dist/
+build/
+frontend/node_modules/
+frontend/dist/
+frontend/wailsjs/
+frontend/package.json.md5
+cmd/centralwatch/frontend/dist/*
+!cmd/centralwatch/frontend/dist/index.html
+
+# Local CentralWatch data and generated reports
+*.db-wal
+*.db-shm
+report.json
+
+# Operating system and editor files
+.DS_Store

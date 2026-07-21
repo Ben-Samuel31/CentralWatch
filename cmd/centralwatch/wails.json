@@ -1,0 +1,11 @@
+{
+  "$schema": "https://wails.io/schemas/config.v2.json",
+  "name": "CentralWatch",
+  "outputfilename": "CentralWatch",
+  "frontend:dir": "../../frontend",
+  "frontend:install": "npm install",
+  "frontend:build": "npm run build",
+  "frontend:dev:watcher": "npm run dev",
+  "author": { "name": "CentralWatch" },
+  "info": { "companyName": "CentralWatch", "productName": "CentralWatch", "productVersion": "0.1.0", "comments": "Guided API quality workspace" }
+}
